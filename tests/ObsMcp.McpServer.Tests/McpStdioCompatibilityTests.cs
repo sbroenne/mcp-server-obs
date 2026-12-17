@@ -25,8 +25,10 @@ public class McpStdioCompatibilityTests
             new McpClientOptions { ProtocolVersion = protocolVersion },
             cancellationToken: timeout.Token);
 
-        Assert.Equal("obs-mcp-server", client.ServerInfo.Name);
-        Assert.Equal(Program.ServerVersion, client.ServerInfo.Version);
+        var serverInfo = client.ServerInfo;
+        Assert.NotNull(serverInfo);
+        Assert.Equal("obs-mcp-server", serverInfo.Name);
+        Assert.Equal(Program.ServerVersion, serverInfo.Version);
         var tools = await client.ListToolsAsync(cancellationToken: timeout.Token);
         Assert.Equal(7, tools.Count);
         var mediaTool = Assert.Single(tools, tool => tool.Name == "obs_media");
